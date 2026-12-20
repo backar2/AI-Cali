@@ -1,0 +1,11 @@
+{
+  "task": {
+    "kind": "citation",
+    "quote": "Full qualification remains pending.",
+    "sources": {
+      "draft": "Pilot complete.\nReview requested.",
+      "decision": "Functional checks passed.\nFull qualification remains pending."
+    }
+  },
+  "proposal": {"source": "draft", "line": 2}
+}

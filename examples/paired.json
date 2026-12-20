@@ -1,0 +1,8 @@
+{
+  "task": {
+    "kind": "paired",
+    "both_success": 300, "old_only_success": 35, "new_only_success": 45, "neither_success": 20,
+    "saving_per_avoided": 12, "loss_per_introduced": 18, "total_cost": 80
+  },
+  "proposal": {"avoided": 35, "introduced": 45, "net": -470}
+}

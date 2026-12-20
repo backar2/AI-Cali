@@ -1,0 +1,81 @@
+"""Corrected IE.11-D-R3 authority: the same mission and predicates, rebound.
+
+The twelve obligations, approved predicates and domain components are the
+supplied ones already integrated by ``ie11dr2``.  Two things differ:
+
+* each consequential requirement registers the R3 live-closure witness;
+* the ``publish`` component is ``ie11dr3.guarded_publish``, which keeps the
+  supplied contract (exact tree, source preservation, overlap and link
+  rejection, preparation rollback) while acquiring expected source content and
+  actual final staged content independently instead of trusting a writer's
+  returned handle, digest or path claim.
+
+The plan may bind only the full trusted contract in ``ie11dr3.inventory``.
+"""
+from __future__ import annotations
+
+from dataclasses import replace
+
+from ie10a import Candidate, Component, SemanticStatus
+from ie10d.consequential import ConsequentialPlan
+
+from ie11dr2 import acceptance as _r2
+
+from . import inventory, live_closure
+
+MISSION = _r2.MISSION
+APPROVED = dict(_r2.APPROVED)
+
+
+class IntegratedPlan(ConsequentialPlan):
+    """A plan that cannot bind outside the full trusted contract and scope."""
+
+    def bind(self, mission, approved_predicates):
+        inventory.validate_plan(
+            mission,
+            self,
+            approved_predicates=approved_predicates,
+        )
+        return super().bind(mission, approved_predicates)
+
+
+PLAN = IntegratedPlan(
+    "IE11DR3-PLAN",
+    tuple(
+        replace(
+            requirement,
+            witnesses=tuple(
+                (predicate_id, live_closure.general_witness)
+                for predicate_id in requirement.predicate_ids
+            ),
+        )
+        for requirement in _r2.PLAN.requirements
+    ),
+)
+
+
+def authoritative_candidate() -> Candidate:
+    """The supplied domains, with the R3 corrected publication component."""
+    return Candidate(
+        (
+            Component("water", "from ie11d import water\n"),
+            Component("battery", "from ie11d import battery\n"),
+            Component("library", "from ie11d import library\n"),
+            Component("publish", "from ie11dr3 import guarded_publish as publish\n"),
+        )
+    )
+
+
+def build_authority():
+    return PLAN.bind(MISSION, APPROVED)
+
+
+def run(subject: Candidate):
+    bound = PLAN.bind(MISSION, APPROVED)
+    context = bound.build_context()
+    evidence = bound.execute_all(
+        context, subject, semantic_status=SemanticStatus.ACCEPTED
+    )
+    bound.require_executions(evidence)
+    accepted, report = bound.evaluate_and_enforce(context, subject)
+    return accepted, report, bound, context, evidence

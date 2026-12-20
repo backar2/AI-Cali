@@ -1,0 +1,87 @@
+"""One automatic correction attempt. Only verified answers are eligible for use."""
+from copy import deepcopy
+
+from . import citation, paired, plan
+
+METHODS = {"citation": citation, "paired": paired, "plan": plan}
+
+
+def blocked(reason):
+    return {"status": "blocked", "verified": False, "answer": None, "reason": reason}
+
+
+def solve(task, propose):
+    """Call a trusted model adapter once. The adapter receives only a task copy."""
+    if type(task) is not dict or type(task.get("kind")) is not str:
+        return blocked("Expected a task with a supported kind.")
+    method = METHODS.get(task["kind"])
+    if method is None:
+        return blocked("Unsupported task. No independent check is available.")
+    mission = deepcopy(task)
+    try:
+        method.validate(mission)
+    except ValueError as exc:
+        return blocked(str(exc))
+
+    return regulate(mission, propose, inspect=method.inspect, investigate=method.reconstruct,
+                    check_label=method.CHECK, investigation_label=method.INVESTIGATE)
+
+
+def regulate(task, propose, *, inspect, investigate,
+             check_label="Check the draft against the task.",
+             investigation_label="Reconstruct independently from the task."):
+    """Trusted host API. inspect returns (list of violations, dict of evidence).
+
+    An empty violation list is approval only when accompanied by evidence.
+    Investigators receive no draft or findings. Use JSON-like values and pure checks.
+    """
+    def examine(answer):
+        issues, facts = inspect(deepcopy(mission), deepcopy(answer))
+        if type(issues) is not list or type(facts) is not dict:
+            raise TypeError("Invalid assessment")
+        if not issues and (not facts or answer is None):
+            raise ValueError("Missing evidence or answer")
+        return deepcopy(issues), deepcopy(facts)
+
+    result = blocked("No verified answer.")
+    result["steps"] = []
+    stage = "proposal"
+    try:
+        mission = deepcopy(task)
+        original = deepcopy(propose(deepcopy(mission)))
+        result["original"] = original
+        stage = "initial check"
+        findings, before = examine(original)
+        result.update(findings=findings, before=before)
+        result["steps"].append(check_label)
+        if findings:
+            stage = "independent reconstruction"
+            # Deliberately withhold the draft and its diagnosis from the investigator.
+            result["steps"].append(investigation_label)
+            candidate = deepcopy(investigate(deepcopy(mission)))
+            stage = "verification"
+            result["steps"].append("Recheck replacement against the unchanged mission.")
+            remaining, after = examine(candidate)
+            result.update(after=after, remaining=remaining)
+            if remaining:
+                result["reason"] = "Replacement failed independent checks. Stop and investigate."
+                return result
+        else:
+            candidate = original
+            result["after"] = before
+    except Exception as exc:
+        # A check that crashes supplies no evidence. Do not expose provider error text.
+        result["reason"] = f"{stage} failed ({type(exc).__name__}). No answer released."
+        return result
+
+    del result["reason"]
+    result.update(status="corrected" if findings else "kept",
+                  verified=True, answer=deepcopy(candidate))
+    return result
+
+
+def review(request):
+    """Review a supplied draft through the same gate as a live model response."""
+    if type(request) is not dict or set(request) != {"task", "proposal"}:
+        return blocked("Provide exactly task and proposal.")
+    return solve(request["task"], lambda _: request["proposal"])

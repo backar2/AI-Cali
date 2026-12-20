@@ -1,0 +1,12 @@
+{
+  "task": {
+    "kind": "plan",
+    "capacity": 6,
+    "jobs": [
+      {"id": "quick", "cost": 6, "benefit": 9, "requires": []},
+      {"id": "prepare", "cost": 2, "benefit": -1, "requires": []},
+      {"id": "build", "cost": 4, "benefit": 14, "requires": ["prepare"]}
+    ]
+  },
+  "proposal": ["quick"]
+}

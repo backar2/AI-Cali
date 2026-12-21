@@ -1,0 +1,44 @@
+{
+  "status": "kept",
+  "verified": true,
+  "answer": {
+    "source": "log",
+    "line": 3
+  },
+  "steps": [
+    "Read the proposed source and line. Compare with the required text exactly."
+  ],
+  "original": {
+    "source": "log",
+    "line": 3
+  },
+  "findings": [],
+  "before": {
+    "exact_match": true
+  },
+  "after": {
+    "exact_match": true
+  },
+  "task": {
+    "kind": "citation",
+    "quote": " Archive after review.",
+    "sources": {
+      "memo": "Checklist\nArchive after review.\nPending review.",
+      "log": "Draft\n\n Archive after review.\nClosed"
+    }
+  },
+  "model": "opencode/subq-savant-1.4-free",
+  "turns": [
+    {
+      "prompt": "Solve using only the supplied data. No tools or files. Reply with one line of JSON, no markdown or explanation. Locate the exact whole line including spaces in the supplied texts. Return an object with source (label) and line (one-based integer). Return null if absent. Task: {\"kind\": \"citation\", \"quote\": \" Archive after review.\", \"sources\": {\"memo\": \"Checklist\\nArchive after review.\\nPending review.\", \"log\": \"Draft\\n\\n Archive after review.\\nClosed\"}}",
+      "elapsed_s": 9.500244700000621,
+      "response": "{\"source\":\"log\",\"line\":3}"
+    }
+  ],
+  "elapsed_s": 9.500607499998296,
+  "cpu_s": 0,
+  "desktop": {
+    "context": "6.7k / 4.2M",
+    "cache_hit": "26.65%"
+  }
+}

@@ -10,8 +10,8 @@ def blocked(reason):
     return {"status": "blocked", "verified": False, "answer": None, "reason": reason}
 
 
-def solve(task, propose):
-    """Call a trusted model adapter once. The adapter receives only a task copy."""
+def solve(task, propose, *, revise=None):
+    """Request a task-only proposal. Optionally request one evidence-guided revision."""
     if type(task) is not dict or type(task.get("kind")) is not str:
         return blocked("Expected a task with a supported kind.")
     method = METHODS.get(task["kind"])
@@ -24,16 +24,18 @@ def solve(task, propose):
         return blocked(str(exc))
 
     return regulate(mission, propose, inspect=method.inspect, investigate=method.reconstruct,
-                    check_label=method.CHECK, investigation_label=method.INVESTIGATE)
+                    check_label=method.CHECK, investigation_label=method.INVESTIGATE,
+                    revise=revise)
 
 
-def regulate(task, propose, *, inspect, investigate,
+def regulate(task, propose, *, inspect, investigate, revise=None,
              check_label="Check the draft against the task.",
              investigation_label="Reconstruct independently from the task."):
     """Trusted host API. inspect returns (list of violations, dict of evidence).
 
     An empty violation list is approval only when accompanied by evidence.
     Investigators receive no draft or findings. Use JSON-like values and pure checks.
+    If supplied, revise(task, feedback) must return a fresh answer for verification.
     """
     def examine(answer):
         issues, facts = inspect(deepcopy(mission), deepcopy(answer))
@@ -62,6 +64,16 @@ def regulate(task, propose, *, inspect, investigate,
             stage = "verification"
             result["steps"].append("Recheck replacement against the unchanged mission.")
             remaining, after = examine(candidate)
+            if not remaining and revise is not None:
+                stage = "revision"
+                result.update(reconstruction=candidate, reconstruction_evidence=after)
+                result["steps"].append("Send checked findings for one model revision.")
+                feedback = dict(original=original, findings=findings, before=before,
+                                reconstruction=candidate, reconstruction_evidence=after)
+                candidate = deepcopy(revise(deepcopy(mission), deepcopy(feedback)))
+                stage = "revision verification"
+                result["steps"].append("Check the model revision against the original task.")
+                remaining, after = examine(candidate)
             result.update(after=after, remaining=remaining)
             if remaining:
                 result["reason"] = "Replacement failed independent checks. Stop and investigate."

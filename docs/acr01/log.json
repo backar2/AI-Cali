@@ -1,0 +1,43 @@
+{
+  "status": "kept",
+  "verified": true,
+  "answer": {
+    "source": "events",
+    "line": 183
+  },
+  "steps": [
+    "Read the proposed source and line. Compare with the required text exactly."
+  ],
+  "original": {
+    "source": "events",
+    "line": 183
+  },
+  "findings": [],
+  "before": {
+    "exact_match": true
+  },
+  "after": {
+    "exact_match": true
+  },
+  "task": {
+    "kind": "citation",
+    "quote": "fan offline",
+    "sources": {
+      "events": "\nok\nok\nok\nok\nok\nok\nfan online\nwait\nok\nok\nok\n\nfan online\n\nok\nok\nidle\nok\nok\nok\n\nok\nidle\nok\nok\nreset\n\n\n\nfan online\nwait\nwait\nok\nidle\nok\nok\nok\nok\nidle\nok\nfan online\nok\n\n\nreset\nok\nok\nok\nok\nok\nok\nok\n\nfan online\nreset\nidle\nidle\nok\nreset\nok\nok\n\n\nok\nwait\nok\nok\nfan online\nok\nok\nok\nok\nok\n\n\n\nok\nreset\nidle\nok\nok\n\nidle\nok\nok\nwait\nok\nok\nidle\nok\nok\n\nok\nreset\nok\nok\nok\nidle\nwait\nok\nok\n\nreset\nreset\nok\nok\nok\nok\n\nreset\nok\nwait\n\nok\nok\nok\nwait\nfan online\nfan online\n\nidle\n\nok\nok\nok\nok\nreset\nok\n\nok\nok\nwait\nok\nok\n\nok\nok\nwait\n\n\nok\nok\nok\nfan online\nidle\nok\nok\n\nok\n\nok\nidle\nok\nreset\nok\nok\nok\nok\nok\nok\nwait\nwait\nok\nok\n\nok\n\nok\nfan online\nok\nreset\nok\n\nok\nfan online\nwait\nreset\nok\nfan online\nok\nfan online\nfan offline\nok\n\nidle\nfan online\nok\n\nok\nok\n\nreset\nok\nok\nidle\nok\nok\nfan online\nok\nwait\nok\nidle\nidle\n\nok\n\nok\nwait\nidle\nok\nfan online\nwait\nidle\nidle\nok\nwait\nok\nreset\nok\nok\nok\nreset"
+    }
+  },
+  "model": "opencode/subq-savant-1.4-free",
+  "turns": [
+    {
+      "prompt": "Solve using only the supplied data. No tools or files. Reply with one line of JSON, no markdown or explanation. Locate the exact whole line including spaces in the supplied texts. Return an object with source (label) and line (one-based integer). Return null if absent. Task: {\"kind\": \"citation\", \"quote\": \"fan offline\", \"sources\": {\"events\": \"\\nok\\nok\\nok\\nok\\nok\\nok\\nfan online\\nwait\\nok\\nok\\nok\\n\\nfan online\\n\\nok\\nok\\nidle\\nok\\nok\\nok\\n\\nok\\nidle\\nok\\nok\\nreset\\n\\n\\n\\nfan online\\nwait\\nwait\\nok\\nidle\\nok\\nok\\nok\\nok\\nidle\\nok\\nfan online\\nok\\n\\n\\nreset\\nok\\nok\\nok\\nok\\nok\\nok\\nok\\n\\nfan online\\nreset\\nidle\\nidle\\nok\\nreset\\nok\\nok\\n\\n\\nok\\nwait\\nok\\nok\\nfan online\\nok\\nok\\nok\\nok\\nok\\n\\n\\n\\nok\\nreset\\nidle\\nok\\nok\\n\\nidle\\nok\\nok\\nwait\\nok\\nok\\nidle\\nok\\nok\\n\\nok\\nreset\\nok\\nok\\nok\\nidle\\nwait\\nok\\nok\\n\\nreset\\nreset\\nok\\nok\\nok\\nok\\n\\nreset\\nok\\nwait\\n\\nok\\nok\\nok\\nwait\\nfan online\\nfan online\\n\\nidle\\n\\nok\\nok\\nok\\nok\\nreset\\nok\\n\\nok\\nok\\nwait\\nok\\nok\\n\\nok\\nok\\nwait\\n\\n\\nok\\nok\\nok\\nfan online\\nidle\\nok\\nok\\n\\nok\\n\\nok\\nidle\\nok\\nreset\\nok\\nok\\nok\\nok\\nok\\nok\\nwait\\nwait\\nok\\nok\\n\\nok\\n\\nok\\nfan online\\nok\\nreset\\nok\\n\\nok\\nfan online\\nwait\\nreset\\nok\\nfan online\\nok\\nfan online\\nfan offline\\nok\\n\\nidle\\nfan online\\nok\\n\\nok\\nok\\n\\nreset\\nok\\nok\\nidle\\nok\\nok\\nfan online\\nok\\nwait\\nok\\nidle\\nidle\\n\\nok\\n\\nok\\nwait\\nidle\\nok\\nfan online\\nwait\\nidle\\nidle\\nok\\nwait\\nok\\nreset\\nok\\nok\\nok\\nreset\"}}",
+      "elapsed_s": 51.74645380000584,
+      "response": "{\"source\":\"events\",\"line\":183}"
+    }
+  ],
+  "elapsed_s": 51.74691830002121,
+  "cpu_s": 0,
+  "desktop": {
+    "context": "7.1k / 4.2M",
+    "cache_hit": "25.09%"
+  }
+}

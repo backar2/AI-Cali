@@ -14,7 +14,52 @@ From the repository root, run any of the examples below. Replace the file with a
 
 For a pipeline, send one UTF-8 JSON object to `py -3.11 -I -B tools/cali.py -`. It also accepts a file path. Results go to standard output. Duplicate fields and non-finite numbers are rejected. Only consume `answer` when the process exits 0 and `verified` is true. Discard output on a process error. Exit 2 means the answer was withheld. The trace may contain the original draft and IDs. Keep it private.
 
-## How it intervenes
+## Live text models
+
+Use the inner task object without a proposal. With `src` on the Python import
+path, pass a trusted function that sends a prompt to your model and returns
+the entire response as a string.
+
+```python
+from ai_cali.live import cooperate
+
+def checked_text(task, model_id, generate):
+    record = cooperate(task, model_id, generate)
+    if not record["verified"]:
+        raise ValueError(record["reason"])
+    return record["answer"]
+```
+
+For a desktop or subprocess relay, run `python -I -B tools/live.py - MODEL_ID`.
+Replace `MODEL_ID` with the selected model. Supply one UTF-8 task line on stdin,
+or replace `-` with a task file. For example, start with this task line.
+
+```json
+{"kind":"citation","quote":"ready","sources":{"note":"draft\nready"}}
+```
+
+Forward each stderr prompt unchanged to the model. Return its single line of
+JSON on stdin without editing it. Start in a fresh session and keep any follow-up
+in that session. Close input on transport failure. Read stdout for the final
+record and apply the same exit and verification rules as for draft review.
+The host handles UI or network access, model selection, deadlines and quota.
+There is no bundled desktop driver. Only send authorized task data.
+
+The first prompt contains the task and output instructions. On a discrepancy,
+the existing investigator and checker must produce a verified reconstruction
+before the adapter sends the draft, findings, measurements and reconstruction
+back to the model. The same checker reviews the returned revision against the
+unchanged task. A failed revision blocks release even when the analytical
+answer was correct. Invalid JSON, duplicate keys, non-finite numbers and
+transport failures block the exchange. Valid JSON with an invalid answer shape
+goes through the domain checker.
+
+The record includes prompts, raw replies, wall time and process CPU time.
+Model identity comes from the host. A missing reply leaves the turn without
+a response field. Treat all traces as sensitive and untrusted. Only the
+verified `answer` is eligible for use. See [the live evidence](acr01/README.md).
+
+## How draft review intervenes
 
 1. Validate the task. Block unknown constraints or unsupported inputs.
 2. Keep the initial answer and check it against the original task. A correct answer returns `kept`. No repair is attempted.
@@ -49,4 +94,4 @@ The host supplies `model.propose(task_copy)` and returns a structured Python val
 
 For a new domain use `regulate(task, propose, inspect=check, investigate=rebuild)`. The trusted host validates the task first. Callbacks work on copies and must return plain data. The checker receives the task and candidate and returns a list of violations and a dictionary of measured evidence. Approval requires an empty list and nonempty evidence. On failure, the investigator receives only the task and returns a replacement for the same checker. Define meaningful evidence and measure success outside the proposer. An empty or malformed approval, callback exception or failed repair blocks release. This interface cannot establish that a host-supplied check is sound or that callbacks are independent.
 
-Keep callbacks side-effect free. The local process does not sandbox Python, undo actions, inspect hidden model reasoning, or intercept other applications. Future assistants have repository instructions in `AGENTS.md`. Automatic software enforcement applies to calls through this entry point. There is no general claim about the AI's intelligence or detection of every cognitive bias.
+Keep checks and reconstruction side-effect free. The local process does not sandbox Python, undo actions, inspect hidden model reasoning, or intercept other applications. Enforcement applies only to calls through these entry points.

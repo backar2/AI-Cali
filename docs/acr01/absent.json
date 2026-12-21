@@ -1,0 +1,42 @@
+{
+  "status": "blocked",
+  "verified": false,
+  "answer": null,
+  "reason": "Replacement failed independent checks. Stop and investigate.",
+  "steps": [
+    "Read the proposed source and line. Compare with the required text exactly.",
+    "Search all supplied sources without using the proposed location.",
+    "Recheck replacement against the unchanged mission."
+  ],
+  "original": null,
+  "findings": [
+    "No unique matching line. Obtain more evidence."
+  ],
+  "before": {},
+  "after": {},
+  "remaining": [
+    "No unique matching line. Obtain more evidence."
+  ],
+  "task": {
+    "kind": "citation",
+    "quote": "Release approved.",
+    "sources": {
+      "log": "Release requested.\nRelease approved pending review.",
+      "memo": "Release approved!\nNo action."
+    }
+  },
+  "model": "opencode/subq-savant-1.4-free",
+  "turns": [
+    {
+      "prompt": "Solve using only the supplied data. No tools or files. Reply with one line of JSON, no markdown or explanation. Locate the exact whole line including spaces in the supplied texts. Return an object with source (label) and line (one-based integer). Return null if absent. Task: {\"kind\": \"citation\", \"quote\": \"Release approved.\", \"sources\": {\"log\": \"Release requested.\\nRelease approved pending review.\", \"memo\": \"Release approved!\\nNo action.\"}}",
+      "elapsed_s": 13.290034500008915,
+      "response": "null"
+    }
+  ],
+  "elapsed_s": 13.290345999994315,
+  "cpu_s": 0,
+  "desktop": {
+    "context": "6.7k / 4.2M",
+    "cache_hit": "26.68%"
+  }
+}

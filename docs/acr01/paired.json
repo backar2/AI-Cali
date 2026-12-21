@@ -1,0 +1,54 @@
+{
+  "status": "kept",
+  "verified": true,
+  "answer": {
+    "avoided": 47,
+    "introduced": 28,
+    "net": 46
+  },
+  "steps": [
+    "Check changes in total successes, discordant counts and value balance."
+  ],
+  "original": {
+    "avoided": 47,
+    "introduced": 28,
+    "net": 46
+  },
+  "findings": [],
+  "before": {
+    "success_change": 19,
+    "changed_cases": 75,
+    "reported_change": 19,
+    "net": 46
+  },
+  "after": {
+    "success_change": 19,
+    "changed_cases": 75,
+    "reported_change": 19,
+    "net": 46
+  },
+  "task": {
+    "kind": "paired",
+    "both_success": 182,
+    "old_only_success": 28,
+    "new_only_success": 47,
+    "neither_success": 13,
+    "saving_per_avoided": 17,
+    "loss_per_introduced": 23,
+    "total_cost": 109
+  },
+  "model": "opencode/subq-savant-1.4-free",
+  "turns": [
+    {
+      "prompt": "Solve using only the supplied data. No tools or files. Reply with one line of JSON, no markdown or explanation. Compare new to old on the same cases. Return an object with integer fields avoided (failures avoided), introduced (failures introduced), and net (total savings minus losses minus the one total cost). Task: {\"kind\": \"paired\", \"both_success\": 182, \"old_only_success\": 28, \"new_only_success\": 47, \"neither_success\": 13, \"saving_per_avoided\": 17, \"loss_per_introduced\": 23, \"total_cost\": 109}",
+      "elapsed_s": 21.826965400017798,
+      "response": "{\"avoided\":47,\"introduced\":28,\"net\":46}"
+    }
+  ],
+  "elapsed_s": 21.82761509998818,
+  "cpu_s": 0.015625,
+  "desktop": {
+    "context": "6.7k / 4.2M",
+    "cache_hit": "26.55%"
+  }
+}

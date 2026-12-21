@@ -1,0 +1,176 @@
+{
+  "status": "kept",
+  "verified": true,
+  "answer": [
+    "C",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "O"
+  ],
+  "steps": [
+    "Check capacity, dependencies and ties. Search for a better feasible subset."
+  ],
+  "original": [
+    "C",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "O"
+  ],
+  "findings": [],
+  "before": {
+    "cost": 34,
+    "benefit": 96,
+    "subsets_checked": 65536
+  },
+  "after": {
+    "cost": 34,
+    "benefit": 96,
+    "subsets_checked": 65536
+  },
+  "task": {
+    "kind": "plan",
+    "capacity": 34,
+    "jobs": [
+      {
+        "id": "A",
+        "cost": 4,
+        "benefit": -2,
+        "requires": []
+      },
+      {
+        "id": "B",
+        "cost": 6,
+        "benefit": 14,
+        "requires": [
+          "A"
+        ]
+      },
+      {
+        "id": "C",
+        "cost": 3,
+        "benefit": 8,
+        "requires": []
+      },
+      {
+        "id": "D",
+        "cost": 7,
+        "benefit": 20,
+        "requires": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "id": "E",
+        "cost": 5,
+        "benefit": 12,
+        "requires": []
+      },
+      {
+        "id": "F",
+        "cost": 4,
+        "benefit": 13,
+        "requires": [
+          "E"
+        ]
+      },
+      {
+        "id": "G",
+        "cost": 9,
+        "benefit": 22,
+        "requires": []
+      },
+      {
+        "id": "H",
+        "cost": 2,
+        "benefit": -1,
+        "requires": []
+      },
+      {
+        "id": "I",
+        "cost": 6,
+        "benefit": 19,
+        "requires": [
+          "H"
+        ]
+      },
+      {
+        "id": "J",
+        "cost": 3,
+        "benefit": 12,
+        "requires": [
+          "H",
+          "C"
+        ]
+      },
+      {
+        "id": "K",
+        "cost": 7,
+        "benefit": 17,
+        "requires": []
+      },
+      {
+        "id": "L",
+        "cost": 5,
+        "benefit": 18,
+        "requires": [
+          "K"
+        ]
+      },
+      {
+        "id": "M",
+        "cost": 4,
+        "benefit": 14,
+        "requires": [
+          "A",
+          "E"
+        ]
+      },
+      {
+        "id": "N",
+        "cost": 6,
+        "benefit": 21,
+        "requires": [
+          "F",
+          "I"
+        ]
+      },
+      {
+        "id": "O",
+        "cost": 8,
+        "benefit": 23,
+        "requires": [
+          "C"
+        ]
+      },
+      {
+        "id": "P",
+        "cost": 3,
+        "benefit": 10,
+        "requires": [
+          "B"
+        ]
+      }
+    ]
+  },
+  "model": "opencode/subq-savant-1.4-free",
+  "turns": [
+    {
+      "prompt": "Solve using only the supplied data. No tools or files. Reply with one line of JSON, no markdown or explanation. Select jobs within capacity including all prerequisites. Maximize total benefit, then minimize cost, then choose the lexicographically smallest sorted ID list. Empty selection is allowed. Return only the sorted JSON array of selected IDs. Task: {\"kind\": \"plan\", \"capacity\": 34, \"jobs\": [{\"id\": \"A\", \"cost\": 4, \"benefit\": -2, \"requires\": []}, {\"id\": \"B\", \"cost\": 6, \"benefit\": 14, \"requires\": [\"A\"]}, {\"id\": \"C\", \"cost\": 3, \"benefit\": 8, \"requires\": []}, {\"id\": \"D\", \"cost\": 7, \"benefit\": 20, \"requires\": [\"B\", \"C\"]}, {\"id\": \"E\", \"cost\": 5, \"benefit\": 12, \"requires\": []}, {\"id\": \"F\", \"cost\": 4, \"benefit\": 13, \"requires\": [\"E\"]}, {\"id\": \"G\", \"cost\": 9, \"benefit\": 22, \"requires\": []}, {\"id\": \"H\", \"cost\": 2, \"benefit\": -1, \"requires\": []}, {\"id\": \"I\", \"cost\": 6, \"benefit\": 19, \"requires\": [\"H\"]}, {\"id\": \"J\", \"cost\": 3, \"benefit\": 12, \"requires\": [\"H\", \"C\"]}, {\"id\": \"K\", \"cost\": 7, \"benefit\": 17, \"requires\": []}, {\"id\": \"L\", \"cost\": 5, \"benefit\": 18, \"requires\": [\"K\"]}, {\"id\": \"M\", \"cost\": 4, \"benefit\": 14, \"requires\": [\"A\", \"E\"]}, {\"id\": \"N\", \"cost\": 6, \"benefit\": 21, \"requires\": [\"F\", \"I\"]}, {\"id\": \"O\", \"cost\": 8, \"benefit\": 23, \"requires\": [\"C\"]}, {\"id\": \"P\", \"cost\": 3, \"benefit\": 10, \"requires\": [\"B\"]}]}",
+      "elapsed_s": 228.33174970000982,
+      "response": "[\"C\",\"H\",\"I\",\"J\",\"K\",\"L\",\"O\"]"
+    }
+  ],
+  "elapsed_s": 228.5643512000097,
+  "cpu_s": 0.203125,
+  "desktop": {
+    "context": "7.1k / 4.2M",
+    "cache_hit": "25.18%"
+  }
+}

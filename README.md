@@ -11,6 +11,11 @@ unchanged answers, one abstention and one incorrect citation. The free quota
 blocked the Desktop revision. A separate Codex handoff using that recorded
 draft corrected line 1,237 to 1,138. These cases do not establish general ability.
 
+[ACR.01-R](docs/acr01r/README.md) completed an operator-assisted correction
+in one fresh OpenCode Desktop session. LFM3-1.7B (free) initially reported
+the quote absent. After AI Cali supplied a verified location, the same
+session returned line 1,138 and the final check passed.
+
 Python 3.11, standard library only.
 
 Run an example: `python -B tools/cali.py examples/paired.json`

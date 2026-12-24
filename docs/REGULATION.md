@@ -68,6 +68,8 @@ verified `answer` is eligible for use. See [the live evidence](acr01/README.md).
 
 The incident record includes `steps`, `findings`, `before` and `after` when available. A failure result also gives a reason. The same checker reviews both answers. The reconstruction uses a different calculation or search. These paths can still share a mistaken specification.
 
+Citation line numbers count physical LF, CRLF and CR line endings only. Other Unicode separators remain literal text, including form feeds in Python source.
+
 ## Supported tasks
 
 | Example | Input and output contract | Independent method and limits |

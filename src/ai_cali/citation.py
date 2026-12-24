@@ -3,11 +3,16 @@ CHECK = "Read the proposed source and line. Compare with the required text exact
 INVESTIGATE = "Search all supplied sources without using the proposed location."
 
 
+def physical_lines(text):
+    """Use physical source lines, not Unicode paragraph or page separators."""
+    return text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+
+
 def validate(t):
     if set(t) != {"kind", "quote", "sources"}:
         raise ValueError("Provide only kind, quote and sources.")
     q = t["quote"]
-    if type(q) is not str or not q.strip() or q.splitlines() != [q]:
+    if type(q) is not str or not q.strip() or "\n" in q or "\r" in q:
         raise ValueError("Specify a single nonempty line, without the line ending.")
     if type(t["sources"]) is not dict or not t["sources"]:
         raise ValueError("No reference sources.")
@@ -24,7 +29,7 @@ def inspect(t, draft):
         return ["A citation requires a source name and integer line."], {}
     if draft["source"] not in t["sources"]:
         return ["Unknown source."], {}
-    lines = t["sources"][draft["source"]].splitlines()
+    lines = physical_lines(t["sources"][draft["source"]])
     pos = draft["line"]
     if not 1 <= pos <= len(lines) or lines[pos-1] != t["quote"]:
         return ["The cited line does not match the required text."], {"exact_match": False}
@@ -34,7 +39,7 @@ def inspect(t, draft):
 def reconstruct(t):
     found = None
     for name, text in t["sources"].items():
-        for number, line in enumerate(text.splitlines(), start=1):
+        for number, line in enumerate(physical_lines(text), start=1):
             if line == t["quote"]:
                 if found is not None:
                     return None

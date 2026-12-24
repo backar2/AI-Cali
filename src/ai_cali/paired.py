@@ -30,9 +30,10 @@ def inspect(t, draft):
         findings.append("Failure transitions do not account for the changed cases.")
     if a-b != delta:
         findings.append(f"Claimed improvement {a-b} conflicts with the success change {delta}.")
-    # Independent balance expressed as change plus the difference in unit values.
+    # Derive the introduced count from authoritative conservation totals, not the draft.
     saving = t["saving_per_avoided"]
-    implied = saving * delta + (saving - t["loss_per_introduced"]) * b - t["total_cost"]
+    expected_introduced = (changed - delta) // 2
+    implied = saving * delta + (saving - t["loss_per_introduced"]) * expected_introduced - t["total_cost"]
     if draft["net"] != implied:
         findings.append("Reported net conflicts with the success and cost balance.")
     return findings, facts

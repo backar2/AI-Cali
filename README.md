@@ -16,6 +16,19 @@ in one fresh OpenCode Desktop session. LFM3-1.7B (free) initially reported
 the quote absent. After AI Cali supplied a verified location, the same
 session returned line 1,138 and the final check passed.
 
+## Scope and verification
+
+AI Cali implements active cognitive regulation for supported task contracts:
+recognize a concrete discrepancy, investigate from the original evidence,
+verify a replacement, and withhold unsupported answers. Correct drafts are
+preserved. The optional live adapter allows one evidence-guided revision.
+
+The local development review confirms that the public core already contains
+these three task contracts and adds the live adapter. Offline regression tests
+are not evidence of general reasoning improvement or trading profitability.
+The host remains responsible for authoritative inputs, callback validity,
+model access and external actions. Unsupported tasks require separate review.
+
 Python 3.11, standard library only.
 
 Run an example: `python -B tools/cali.py examples/paired.json`

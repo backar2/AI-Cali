@@ -27,7 +27,13 @@ def main():
             result = cooperate(decode(data), model, exchange)
         except (ValueError, OSError, RecursionError):
             result = blocked("Unreadable or malformed task.")
-    print(json.dumps(result, indent=2, allow_nan=False))
+    try:
+        output = json.dumps(result, indent=2, allow_nan=False)
+    except (ValueError, TypeError, OverflowError, RecursionError):
+        # Never release a partial or verified record that cannot be serialized.
+        result = blocked("Result serialization failed. No answer released.")
+        output = json.dumps(result, indent=2, allow_nan=False)
+    print(output)
     return 0 if result["verified"] else 2
 
 

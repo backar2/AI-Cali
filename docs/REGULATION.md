@@ -12,7 +12,7 @@ From the repository root, run any of the examples below. Replace the file with a
 .\cali.ps1 examples\citation.json
 ```
 
-For a pipeline, send one UTF-8 JSON object to `py -3.11 -I -B tools/cali.py -`. It also accepts a file path. Results go to standard output. Duplicate fields and non-finite numbers are rejected. Only consume `answer` when the process exits 0 and `verified` is true. Discard output on a process error. Exit 2 means the answer was withheld. The trace may contain the original draft and IDs. Keep it private.
+For a pipeline, send one UTF-8 JSON object to `py -3.11 -I -B tools/cali.py -`. It also accepts a file path. Results go to standard output. Duplicate fields and non-finite numbers are rejected. Only consume `answer` when the process exits 0 and `verified` is true. Discard output on a process error. Exit 2 means the answer was withheld. If the result cannot be serialized as strict JSON, the CLI emits a minimal blocked record instead; integer conversion limits remain enabled. The trace may contain the original draft and IDs. Keep it private.
 
 ## Live text models
 

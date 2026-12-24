@@ -23,7 +23,7 @@ def validate(t):
 
 def inspect(t, draft):
     if draft is None:
-        return ["No unique matching line. Obtain more evidence."], {}
+        return ["No citation location supplied; existence and uniqueness are not established by this answer."], {}
     if (type(draft) is not dict or set(draft) != {"source", "line"}
             or type(draft["source"]) is not str or type(draft["line"]) is not int):
         return ["A citation requires a source name and integer line."], {}

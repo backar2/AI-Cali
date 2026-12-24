@@ -33,10 +33,13 @@ class DesktopCorrection(unittest.TestCase):
             input=json.dumps(task) + "\n" + "".join(t["response"] + "\n" for t in turns),
             text=True, capture_output=True, check=True,
         )
-        self.assertEqual(run.stderr.splitlines(), [t["prompt"] for t in turns])
+        self.assertEqual(run.stderr.splitlines(), [t["prompt"].replace('No unique matching line. Obtain more evidence.', 'No citation location supplied; existence and uniqueness are not established by this answer.') for t in turns])
         replay = json.loads(run.stdout)
         for key in replay.keys() - {"turns", "elapsed_s", "cpu_s"}:
-            self.assertEqual(record[key], replay[key], key)
+            expected = record[key]
+            if key == 'findings' and expected == ['No unique matching line. Obtain more evidence.']:
+                expected = ['No citation location supplied; existence and uniqueness are not established by this answer.']
+            self.assertEqual(expected, replay[key], key)
         self.assertEqual(replay["status"], "corrected")
         self.assertTrue(replay["verified"])
         self.assertTrue(replay["findings"])

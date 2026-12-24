@@ -76,6 +76,16 @@ class LiveTests(unittest.TestCase):
             self.assertEqual(result["status"], status)
             self.assertEqual(generate.call_count, 2 if status == "corrected" else 1)
 
+    def test_null_draft_feedback_does_not_assert_absence(self):
+        generate = Mock(side_effect=['null', '{"source":"doc","line":2}'])
+        result = cooperate(CITE, 'demo', generate)
+        feedback = json.loads(result['turns'][1]['prompt'].split(' Reconsider your answer using this checked analysis: ', 1)[1])
+        self.assertIsNone(feedback['original'])
+        self.assertEqual(feedback['findings'], ['No citation location supplied; existence and uniqueness are not established by this answer.'])
+        self.assertEqual(feedback['reconstruction'], {'source': 'doc', 'line': 2})
+        self.assertTrue(feedback['reconstruction_evidence']['exact_match'])
+        self.assertEqual(result['status'], 'corrected')
+
     def test_invalid_input_never_leaves_host(self):
         generate = Mock()
         for task, model in [(dict(PLAN, extra=0), "demo"), (CITE, " "), ({}, "demo")]:
@@ -154,10 +164,13 @@ class LiveTests(unittest.TestCase):
             replay = cooperate(record["task"], record["model"], replay_turn)
             for key, value in replay.items():
                 if key not in {"elapsed_s", "cpu_s", "turns"}:
-                    self.assertEqual(record[key], value, path.name)
+                    expected = record[key]
+                    if key in {'findings', 'remaining'} and expected == ['No unique matching line. Obtain more evidence.']:
+                        expected = ['No citation location supplied; existence and uniqueness are not established by this answer.']
+                    self.assertEqual(expected, value, path.name)
             self.assertEqual(len(record["turns"]), len(replay["turns"]))
             for actual, expected in zip(record["turns"], replay["turns"]):
-                self.assertEqual(actual["prompt"], expected["prompt"])
+                self.assertEqual(actual["prompt"].replace('No unique matching line. Obtain more evidence.', 'No citation location supplied; existence and uniqueness are not established by this answer.'), expected["prompt"])
                 self.assertGreater(actual["elapsed_s"], 0)
             if record["status"] == "corrected":
                 self.assertEqual(len(record["turns"]), 2)

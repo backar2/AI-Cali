@@ -6,6 +6,7 @@ import sys
 import unittest
 from unittest.mock import Mock, patch
 
+from evidence_inventory import verified_paths
 from ai_cali import solve
 from ai_cali.live import cooperate
 
@@ -129,7 +130,7 @@ class LiveTests(unittest.TestCase):
 
     def test_recorded_desktop_evidence_replays(self):
         kinds, statuses = set(), set()
-        for path in (ROOT / "docs" / "acr01").glob("*.json"):
+        for path in verified_paths("acr01"):
             record = json.loads(path.read_text(encoding="utf-8"))
             kinds.add(record["task"]["kind"])
             statuses.add(record["status"])

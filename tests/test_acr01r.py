@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from evidence_inventory import verified_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,6 +14,8 @@ class DesktopCorrection(unittest.TestCase):
         def read(path):
             return json.loads((ROOT / "docs" / path).read_text(encoding="utf-8"))
 
+        verified_paths("acr01")
+        verified_paths("acr01r")
         record = read("acr01r/monitor.json")
         self.assertEqual(record["model"], "openrouter/liquid/lfm-3-1.7b:free")
         self.assertTrue(record["desktop"]["operator_assisted"])

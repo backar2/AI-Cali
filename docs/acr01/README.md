@@ -56,3 +56,7 @@ switches models automatically.
 - Investigation is independent of the draft. The same rules check both
   answers and may share specification errors. The evidence supports only
   the three documented contracts.
+
+## Replay inventory
+
+The replay tests require all eight ACR.01 JSON records and the separate ACR.01R monitor record. The frozen filename and SHA-256 inventory is in tests/evidence_inventory.py. Hashes normalize physical file newlines for cross-platform checkouts. Missing, extra, repeated or changed records fail before replay. These hashes detect changes against the committed baseline, not authenticity of the original model service. Historical transcripts are unchanged.

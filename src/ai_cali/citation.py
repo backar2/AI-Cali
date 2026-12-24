@@ -36,6 +36,18 @@ def inspect(t, draft):
     return [], {"exact_match": True}
 
 
+def inspect_repair(t, draft):
+    """Check the location and independently count exact whole-line matches."""
+    issues, facts = inspect(t, draft)
+    if issues:
+        return issues, facts
+    # Unlike reconstruction, count every match without choosing a location.
+    matches = sum(physical_lines(text).count(t["quote"]) for text in t["sources"].values())
+    if matches != 1:
+        return ["Citation repair requires a unique exact matching line."], dict(facts, matching_lines=matches)
+    return issues, facts
+
+
 def reconstruct(t):
     found = None
     for name, text in t["sources"].items():

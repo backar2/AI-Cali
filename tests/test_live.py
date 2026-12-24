@@ -87,6 +87,17 @@ class LiveTests(unittest.TestCase):
         self.assertTrue(feedback['reconstruction_evidence']['exact_match'])
         self.assertEqual(result['status'], 'corrected')
 
+    def test_ambiguous_faulty_reconstruction_never_reaches_model(self):
+        task = dict(CITE, sources={"doc": "exact\nexact"})
+        generate = Mock(return_value='null')
+        with patch("ai_cali.citation.reconstruct", return_value={"source": "doc", "line": 1}):
+            result = cooperate(task, "demo", generate)
+        generate.assert_called_once()
+        self.assertEqual(result["status"], "blocked")
+        self.assertFalse(result["verified"])
+        self.assertIsNone(result["answer"])
+        self.assertEqual(result["after"]["matching_lines"], 2)
+
     def test_invalid_input_never_leaves_host(self):
         generate = Mock()
         for task, model in [(dict(PLAN, extra=0), "demo"), (CITE, " "), ({}, "demo")]:

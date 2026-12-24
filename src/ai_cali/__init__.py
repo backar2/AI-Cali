@@ -24,21 +24,24 @@ def solve(task, propose, *, revise=None):
         return blocked(str(exc))
 
     return regulate(mission, propose, inspect=method.inspect, investigate=method.reconstruct,
+                    inspect_repair=getattr(method, "inspect_repair", None),
                     check_label=method.CHECK, investigation_label=method.INVESTIGATE,
                     revise=revise)
 
 
-def regulate(task, propose, *, inspect, investigate, revise=None,
+def regulate(task, propose, *, inspect, investigate, inspect_repair=None, revise=None,
              check_label="Check the draft against the task.",
              investigation_label="Reconstruct independently from the task."):
     """Trusted host API. inspect returns (list of violations, dict of evidence).
 
     An empty violation list is approval only when accompanied by evidence.
     Investigators receive no draft or findings. Use JSON-like values and pure checks.
+    An optional inspect_repair must perform all ordinary checks plus repair-specific checks.
     If supplied, revise(task, feedback) must return a fresh answer for verification.
     """
-    def examine(answer):
-        issues, facts = inspect(deepcopy(mission), deepcopy(answer))
+    def examine(answer, *, repair=False):
+        checker = inspect_repair if repair and inspect_repair is not None else inspect
+        issues, facts = checker(deepcopy(mission), deepcopy(answer))
         if type(issues) is not list or type(facts) is not dict:
             raise TypeError("Invalid assessment")
         if not issues and (not facts or answer is None):
@@ -63,7 +66,7 @@ def regulate(task, propose, *, inspect, investigate, revise=None,
             candidate = deepcopy(investigate(deepcopy(mission)))
             stage = "verification"
             result["steps"].append("Recheck replacement against the unchanged mission.")
-            remaining, after = examine(candidate)
+            remaining, after = examine(candidate, repair=True)
             if not remaining and revise is not None:
                 stage = "revision"
                 result.update(reconstruction=candidate, reconstruction_evidence=after)
@@ -73,7 +76,7 @@ def regulate(task, propose, *, inspect, investigate, revise=None,
                 candidate = deepcopy(revise(deepcopy(mission), deepcopy(feedback)))
                 stage = "revision verification"
                 result["steps"].append("Check the model revision against the original task.")
-                remaining, after = examine(candidate)
+                remaining, after = examine(candidate, repair=True)
             result.update(after=after, remaining=remaining)
             if remaining:
                 result["reason"] = "Replacement failed independent checks. Stop and investigate."

@@ -70,7 +70,7 @@ The incident record includes `steps`, `findings`, `before` and `after` when avai
 
 Citation line numbers count physical LF, CRLF and CR line endings only. Other Unicode separators remain literal text, including form feeds in Python source.
 
-A null citation draft supplies no location; it does not establish absence or ambiguity. Only independent reconstruction can establish a unique repair. An unresolved repair remains blocked.
+A null citation draft supplies no location; it does not establish absence or ambiguity. A proposed repair must pass a separate verification count of exact whole-line matches across all supplied sources, including before feedback and after a live revision where supported. The verifier does not trust the investigator to enforce uniqueness. An unresolved repair remains blocked.
 
 ## Supported tasks
 
